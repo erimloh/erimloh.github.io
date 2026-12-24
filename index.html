@@ -5,12 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Euirim Loh, graduate student researching dispersive partial differential equations and soliton resolution.">
   <title>Euirim Loh</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&amp;display=swap">
   <style>
+    @font-face {
+      font-family: "Wittgenstein";
+      src: url("./Wittgenstein-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Wittgenstein";
+      src: url("./Wittgenstein-Italic.ttf") format("truetype");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
     :root {
-      background-color: #BCD3B7;
+      background-color: #F7FAF5;
       color: #000000;
-      font-family: "IBM Plex Sans KR", Arial, sans-serif;
+      font-family: "Wittgenstein", serif;
       font-weight: 400;
     }
 
@@ -35,12 +50,12 @@
 
     h1 {
       font-size: 2rem;
-      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.03em;
     }
 
     h2 {
       font-size: 1.08rem;
-      font-weight: 700;
     }
 
     a {
@@ -48,7 +63,7 @@
       text-underline-offset: 0.2em;
     }
 
-    a:focus-visible {
+    a:focus-visible, button:focus-visible {
       outline: 2px solid currentColor;
       outline-offset: 4px;
     }
@@ -62,11 +77,69 @@
       word-break: break-all;
     }
 
-    .homepage-image {
-      display: block;
+    .photo-carousel {
+      position: relative;
       width: 85%;
-      height: auto;
       margin-inline: auto;
+    }
+
+    .carousel-slides {
+      aspect-ratio: 1280 / 903;
+    }
+
+    .carousel-slides img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .carousel-slides img[hidden] {
+      display: none;
+    }
+
+    .carousel-controls:not([hidden]) {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 0.5rem;
+      pointer-events: none;
+    }
+
+    .carousel-controls button {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgb(0 0 0 / 70%);
+      color: white;
+      font: inherit;
+      cursor: pointer;
+      opacity: 0;
+    }
+
+    .carousel-controls button:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+      outline-color: black;
+    }
+
+    @media (hover: hover) {
+      .photo-carousel:hover .carousel-controls button {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    .carousel-count {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     @media (max-width: 600px) {
@@ -74,7 +147,7 @@
         font-size: 1.65rem;
       }
 
-      .homepage-image {
+      .photo-carousel {
         width: 95%;
       }
     }
@@ -100,8 +173,21 @@
     </header>
 
     <main>
-      <img class="homepage-image" src="homepage.jpg" width="1280" height="903"
-           alt="Collage with faces, crowns, and handwritten words against a dark background">
+      <section class="photo-carousel" aria-label="Homepage photos">
+        <div class="carousel-slides" id="homepage-slides">
+          <img src="img1.JPEG" width="4032" height="3024"
+               alt="Collage with faces, crowns, and handwritten words against a dark background">
+          <img src="img2.JPEG" width="3024" height="2575"
+               alt="A person standing beside wooden sculptures of a seated figure and a dog" hidden>
+        </div>
+        <div class="carousel-controls" hidden>
+          <button type="button" class="carousel-previous" aria-label="Previous photo"
+                  aria-controls="homepage-slides">&larr;</button>
+          <span class="carousel-count" role="status"></span>
+          <button type="button" class="carousel-next" aria-label="Next photo"
+                  aria-controls="homepage-slides">&rarr;</button>
+        </div>
+      </section>
 
       <p class="intro">
         I am a graduate student majoring in dispersive PDEs under the supervision of
@@ -120,5 +206,49 @@
       </section>
     </main>
   </div>
+  <script>
+    const carousel = document.querySelector(".photo-carousel");
+    const slideArea = carousel.querySelector(".carousel-slides");
+    const slides = [...slideArea.querySelectorAll("img")];
+
+    if (slides.length > 1) {
+      const controls = carousel.querySelector(".carousel-controls");
+      const count = carousel.querySelector(".carousel-count");
+      let currentSlide = 0;
+
+      function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, position) => {
+          slide.hidden = position !== currentSlide;
+        });
+        count.textContent = `Photo ${currentSlide + 1} of ${slides.length}`;
+      }
+
+      carousel.querySelector(".carousel-previous").addEventListener("click", () => {
+        showSlide(currentSlide - 1);
+      });
+      carousel.querySelector(".carousel-next").addEventListener("click", () => {
+        showSlide(currentSlide + 1);
+      });
+
+      let touchStart;
+      slideArea.addEventListener("touchstart", (event) => {
+        touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+      }, { passive: true });
+      slideArea.addEventListener("touchend", (event) => {
+        if (!touchStart || event.touches.length) return;
+        const touchEnd = event.changedTouches[0];
+        const horizontal = touchEnd.clientX - touchStart.clientX;
+        const vertical = touchEnd.clientY - touchStart.clientY;
+        touchStart = undefined;
+        if (Math.abs(horizontal) > 40 && Math.abs(horizontal) > Math.abs(vertical)) {
+          showSlide(currentSlide + (horizontal > 0 ? -1 : 1));
+        }
+      }, { passive: true });
+
+      showSlide(0);
+      controls.hidden = false;
+    }
+  </script>
 </body>
 </html>
