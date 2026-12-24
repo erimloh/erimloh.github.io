@@ -15,7 +15,7 @@
     }
 
     :root {
-      background-color: #F7FAF5;
+      background-color: #e1ebe1;
       color: #000000;
       font-family: "TeX Gyre Pagella", Palatino, serif;
       font-weight: 400;
@@ -133,50 +133,17 @@
       white-space: nowrap;
     }
 
-    .carousel-dots {
+    .carousel-badge {
       display: none;
       position: absolute;
-      inset-inline: 0;
-      bottom: 0.25rem;
-      width: max-content;
-      margin-inline: auto;
-      isolation: isolate;
-    }
-
-    .carousel-dots::before {
-      content: "";
-      position: absolute;
-      inset: 11px 10px;
-      z-index: -1;
-      border-radius: 999px;
-      background: rgb(0 0 0 / 65%);
-    }
-
-    .carousel-dots button {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: transparent;
+      right: 0.5rem;
+      bottom: 0.5rem;
+      padding: 0.25rem 0.4rem;
+      border-radius: 0.25rem;
+      background: rgb(0 0 0 / 75%);
       color: white;
-      cursor: pointer;
-      pointer-events: auto;
-    }
-
-    .carousel-dots button::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      box-sizing: border-box;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-    }
-
-    .carousel-dots button[aria-current="true"]::before {
-      background: currentColor;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
     }
 
     @media (width > 600px) {
@@ -194,8 +161,8 @@
         width: 95%;
       }
 
-      .carousel-dots {
-        display: flex;
+      .carousel-badge {
+        display: block;
       }
     }
 
@@ -233,7 +200,7 @@
           <span class="carousel-count" role="status"></span>
           <button type="button" class="carousel-next" aria-label="Next photo"
                   aria-controls="homepage-slides">&rarr;</button>
-          <div class="carousel-dots" role="group" aria-label="Choose a photo"></div>
+          <span class="carousel-badge" aria-hidden="true"></span>
         </div>
       </section>
 
@@ -262,26 +229,16 @@
     if (slides.length > 1) {
       const controls = carousel.querySelector(".carousel-controls");
       const count = carousel.querySelector(".carousel-count");
-      const dotGroup = carousel.querySelector(".carousel-dots");
+      const badge = carousel.querySelector(".carousel-badge");
       let currentSlide = 0;
-
-      const dots = slides.map((slide, index) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("aria-label", `Show photo ${index + 1}`);
-        dot.setAttribute("aria-controls", slideArea.id);
-        dot.addEventListener("click", () => showSlide(index));
-        dotGroup.append(dot);
-        return dot;
-      });
 
       function showSlide(index) {
         currentSlide = (index + slides.length) % slides.length;
         slides.forEach((slide, position) => {
           slide.hidden = position !== currentSlide;
-          dots[position].setAttribute("aria-current", String(position === currentSlide));
         });
         count.textContent = `Photo ${currentSlide + 1} of ${slides.length}`;
+        badge.textContent = `${currentSlide + 1}/${slides.length}`;
       }
 
       carousel.querySelector(".carousel-previous").addEventListener("click", () => {
