@@ -7,25 +7,42 @@
   <title>Euirim Loh</title>
   <style>
     @font-face {
-      font-family: "TeX Gyre Pagella";
-      src: url("./texgyrepagella-regular.otf") format("opentype");
+      font-family: "Mona Sans";
+      src: url("./MonaSans.woff2") format("woff2");
+      font-weight: 200 900;
+      font-stretch: 75% 125%;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "TeX Gyre Heros";
+      src: url("./texgyreheros-regular.otf") format("opentype");
       font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
 
     @font-face {
-      font-family: "TeX Gyre Pagella";
-      src: url("./texgyrepagella-bold.otf") format("opentype");
+      font-family: "TeX Gyre Heros";
+      src: url("./texgyreheros-bold.otf") format("opentype");
       font-weight: 700;
       font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "TeX Gyre Heros";
+      src: url("./texgyreheros-bolditalic.otf") format("opentype");
+      font-weight: 700;
+      font-style: italic;
       font-display: swap;
     }
 
     :root {
       background-color: #e1ebe1;
       color: #000000;
-      font-family: "TeX Gyre Pagella", Palatino, serif;
+      font-family: "TeX Gyre Heros", Helvetica, Arial, sans-serif;
       font-weight: 400;
     }
 
@@ -50,15 +67,13 @@
 
     h1 {
       font-size: 2rem;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.01em;
     }
 
     h2 {
       font-size: 1.08rem;
-    }
-
-    #papers-heading {
-      font-weight: 700;
     }
 
     a {
@@ -75,9 +90,19 @@
       margin-top: clamp(1rem, 2vw, 1.5rem);
     }
 
-    main p {
+    main p, #papers-heading {
+      font-family: "Mona Sans", "TeX Gyre Heros", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      font-stretch: 95%;
+      line-height: inherit;
       text-align: justify;
       word-break: break-all;
+      letter-spacing: 0.015em;
+    }
+
+    #papers-heading {
+      font-weight: 700;
     }
 
     .photo-carousel {
@@ -159,8 +184,8 @@
     }
 
     @media (width > 600px) {
-      main p {
-        font-size: 1.1rem;
+      main p, #papers-heading {
+        font-size: 1.05rem;
       }
     }
 
@@ -264,9 +289,9 @@
       </script>
 
       <p class="intro">
-        I am a graduate student majoring in time-evolutionary PDEs under the supervision of
-        Prof. <a href="https://sites.google.com/view/kihyunkim">Kihyun Kim</a>.
-        My current research focuses the formation of singularities. More Precisely, I 
+        I am a graduate student majoring in time-evolutionary PDEs under the supervision of Prof. <a href="https://sites.google.com/view/kihyunkim">Kihyun Kim</a>.
+        My current research focuses on the formation of singularities. 
+        More precisely, I 
       </p>
 
 
