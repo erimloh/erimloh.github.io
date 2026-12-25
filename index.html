@@ -16,6 +16,16 @@
     }
 
     @font-face {
+      font-family: "Mona Sans";
+      src: url("./MonaSans.woff2") format("woff2");
+      font-weight: 200 900;
+      font-stretch: 75% 125%;
+      font-style: italic;
+      font-variation-settings: "ital" 1;
+      font-display: swap;
+    }
+
+    @font-face {
       font-family: "TeX Gyre Heros";
       src: url("./texgyreheros-regular.otf") format("opentype");
       font-weight: 400;
@@ -103,6 +113,10 @@
 
     main p {
       margin-bottom: 0;
+    }
+
+    main p em {
+      font-synthesis-style: none;
     }
 
     main p + p {
@@ -307,10 +321,6 @@
         I’m curious about what these quantities reveal about the solution near a singular time and whether they can give a complete picture of how it breaks down.
       </p>
 
-      <p>
-        I’m also interested in classifying what happens to solutions whose initial data are close to special profiles.
-        My goal is to extend these classifications to more general settings.
-      </p>
 
       <section class="section" id="papers" aria-labelledby="papers-heading">
         <h2 id="papers-heading">Papers</h2>
