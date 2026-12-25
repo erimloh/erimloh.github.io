@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Euirim Loh, graduate student researching dispersive partial differential equations and soliton resolution.">
+  <meta name="description" content="Euirim Loh, a graduate student studying singularity formation in evolution equations.">
   <title>Euirim Loh</title>
   <style>
     @font-face {
@@ -97,8 +97,16 @@
       font-stretch: 95%;
       line-height: inherit;
       text-align: justify;
-      word-break: break-all;
+      word-break: normal;
       letter-spacing: 0.015em;
+    }
+
+    main p {
+      margin-bottom: 0;
+    }
+
+    main p + p {
+      margin-top: 0.5rem;
     }
 
     #papers-heading {
@@ -203,10 +211,6 @@
       }
     }
 
-    .intro {
-      margin: clamp(1rem, 2vw, 1.5rem) 0 0;
-    }
-
     .section {
       margin-top: 2rem;
       scroll-margin-top: 1rem;
@@ -288,12 +292,25 @@
         }
       </script>
 
-      <p class="intro">
-        I am a graduate student majoring in time-evolutionary PDEs under the supervision of Prof. <a href="https://sites.google.com/view/kihyunkim">Kihyun Kim</a>.
-        My current research focuses on the formation of singularities. 
-        More precisely, I 
+      <p>
+        <strong> Contact </strong> rimrim26 [at] snu.ac.kr
       </p>
 
+      <p class="intro">
+        Hi! I’m a graduate student studying evolution PDEs under the supervision of Prof. <a href="https://sites.google.com/view/kihyunkim">Kihyun Kim</a>.
+        My current research focuses on how singularities form.
+      </p>
+
+      <p>
+        I want to understand how solutions behave near the end of their lifespan.
+        I usually consider equations equipped with <em>good</em> quantities, such as the energy functional, providing some kind of rigidity.
+        I’m curious about what these quantities reveal about the solution near a singular time and whether they can give a complete picture of how it breaks down.
+      </p>
+
+      <p>
+        I’m also interested in classifying what happens to solutions whose initial data are close to special profiles.
+        My goal is to extend these classifications to more general settings.
+      </p>
 
       <section class="section" id="papers" aria-labelledby="papers-heading">
         <h2 id="papers-heading">Papers</h2>
@@ -302,10 +319,6 @@
 
       </section>
 
-      <section class="section" id="cv" aria-labelledby="cv-heading">
-        <h2 id="cv-heading">CV</h2>
-        <p>CV</p>
-      </section>
     </main>
   </div>
 </body>
